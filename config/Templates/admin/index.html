@@ -1,0 +1,148 @@
+
+{% extends "admin/base_site.html" %}
+{% load dashboard_tags %}
+
+{% block content %}
+
+{% dashboard_stats as stats %}
+
+<style>
+    .oba-dashboard {
+        margin: 20px 0 35px;
+    }
+
+    .oba-heading {
+        margin-bottom: 25px;
+    }
+
+    .oba-heading h1 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .oba-heading p {
+        color: var(--body-quiet-color);
+        font-size: 14px;
+    }
+
+    .oba-section-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 25px 0 14px;
+    }
+
+    .oba-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 16px;
+    }
+
+    .oba-card {
+        background: var(--body-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 9px;
+        padding: 20px;
+        min-height: 110px;
+    }
+
+    .oba-card-label {
+        color: var(--body-quiet-color);
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .oba-card-number {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--body-fg);
+    }
+
+    .oba-card-description {
+        font-size: 12px;
+        color: var(--body-quiet-color);
+        margin-top: 7px;
+    }
+
+    .oba-divider {
+        border: 0;
+        border-top: 1px solid var(--border-color);
+        margin: 28px 0;
+    }
+</style>
+
+<div class="oba-dashboard">
+
+    <div class="oba-heading">
+        <h1>OBA EMPIRE</h1>
+        <p>Creative Vision. Technical Precision.</p>
+        <p>Portfolio Management Dashboard</p>
+    </div>
+
+    <h2 class="oba-section-title">Project Overview</h2>
+
+    <div class="oba-grid">
+
+        <div class="oba-card">
+            <div class="oba-card-label">Total Projects</div>
+            <div class="oba-card-number">{{ stats.total_projects }}</div>
+            <div class="oba-card-description">All registered projects</div>
+        </div>
+
+        <div class="oba-card">
+            <div class="oba-card-label">Published Projects</div>
+            <div class="oba-card-number">{{ stats.published_projects }}</div>
+            <div class="oba-card-description">Visible on your website</div>
+        </div>
+
+        <div class="oba-card">
+            <div class="oba-card-label">Draft Projects</div>
+            <div class="oba-card-number">{{ stats.draft_projects }}</div>
+            <div class="oba-card-description">Unpublished projects</div>
+        </div>
+
+        <div class="oba-card">
+            <div class="oba-card-label">Featured Projects</div>
+            <div class="oba-card-number">{{ stats.featured_projects }}</div>
+            <div class="oba-card-description">Published and featured</div>
+        </div>
+
+    </div>
+
+    <hr class="oba-divider">
+
+    <h2 class="oba-section-title">Creative Journal Overview</h2>
+
+    <div class="oba-grid">
+
+        <div class="oba-card">
+            <div class="oba-card-label">Total Videos</div>
+            <div class="oba-card-number">{{ stats.total_videos }}</div>
+            <div class="oba-card-description">All uploaded videos</div>
+        </div>
+
+        <div class="oba-card">
+            <div class="oba-card-label">Published Videos</div>
+            <div class="oba-card-number">{{ stats.published_videos }}</div>
+            <div class="oba-card-description">Visible on your website</div>
+        </div>
+
+        <div class="oba-card">
+            <div class="oba-card-label">Draft Videos</div>
+            <div class="oba-card-number">{{ stats.draft_videos }}</div>
+            <div class="oba-card-description">Unpublished videos</div>
+        </div>
+
+        <div class="oba-card">
+            <div class="oba-card-label">Featured Videos</div>
+            <div class="oba-card-number">{{ stats.featured_videos }}</div>
+            <div class="oba-card-description">Published and featured</div>
+        </div>
+
+    </div>
+
+</div>
+
+{{ block.super }}
+
+{% endblock %}

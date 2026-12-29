@@ -1,0 +1,353 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ project.title }} | OBA EMPIRE</title>
+
+    <meta name="description" content="{{ project.summary }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        .project-detail-page {
+            background: #090909;
+            color: #f4ead7;
+            min-height: 100vh;
+        }
+
+        .project-detail-nav {
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #292929;
+        }
+
+        .project-detail-nav a {
+            color: #c6a76a;
+            text-decoration: none;
+        }
+
+        .project-detail-hero {
+            padding: 100px 7% 70px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .project-detail-eyebrow {
+            color: #c6a76a;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+
+        .project-detail-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(45px, 8vw, 95px);
+            line-height: 1.05;
+            max-width: 950px;
+            margin-bottom: 25px;
+        }
+
+        .project-detail-hero h1 span {
+            color: #c6a76a;
+        }
+
+        .project-detail-summary {
+            max-width: 700px;
+            color: #aaa;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .project-detail-cover {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto 90px;
+            padding: 0 7%;
+            box-sizing: border-box;
+        }
+
+        .project-detail-cover img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            border: 1px solid #292929;
+        }
+
+        .project-detail-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 65px 7%;
+            border-top: 1px solid #292929;
+        }
+
+        .project-detail-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 5vw, 55px);
+            margin: 15px 0 25px;
+        }
+
+        .project-detail-section p {
+            color: #aaa;
+            line-height: 1.9;
+            max-width: 850px;
+        }
+
+        .project-detail-label {
+            color: #c6a76a;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .project-tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .project-tech-list span {
+            border: 1px solid #49402f;
+            padding: 12px 18px;
+            color: #e0c995;
+            font-size: 12px;
+        }
+
+        .project-launch {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 16px 25px;
+            background: #c6a76a;
+            color: #090909;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .project-detail-footer {
+            padding: 35px 7%;
+            border-top: 1px solid #292929;
+            color: #888;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .project-detail-hero {
+                padding-top: 70px;
+            }
+
+            .project-detail-section {
+                padding-top: 45px;
+                padding-bottom: 45px;
+            }
+        }
+                .phishguard-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .phishguard-gallery-item {
+            border: 1px solid #292929;
+            background: #101010;
+            overflow: hidden;
+        }
+
+        .phishguard-gallery-item img {
+            width: 100%;
+            display: block;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+
+        .phishguard-gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .phishguard-gallery-item p {
+            padding: 18px;
+            margin: 0;
+            color: #c6a76a;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 700px) {
+            .phishguard-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="project-detail-page">
+
+    <header class="project-detail-nav">
+        <a href="{% url 'home' %}">← BACK TO OBA EMPIRE</a>
+        <span>SELECTED PROJECT / OBA EMPIRE</span>
+    </header>
+
+    <main>
+
+        <section class="project-detail-hero">
+
+            <p class="project-detail-eyebrow">
+                TECHNOLOGY / SOFTWARE DEVELOPMENT
+            </p>
+
+            <h1>
+                {{ project.title }}
+            </h1>
+
+            <p class="project-detail-summary">
+                {{ project.summary }}
+            </p>
+
+        </section>
+
+        {% if project.thumbnail %}
+        <div class="project-detail-cover">
+            <img
+                src="{{ project.thumbnail.url }}"
+                alt="{{ project.title }} project cover">
+        </div>
+        {% endif %}
+
+        <section class="project-detail-section">
+
+            <span class="project-detail-label">
+                01 / PROJECT OVERVIEW
+            </span>
+
+            <h2>The idea behind the system.</h2>
+
+            <p>
+                {{ project.description|linebreaksbr }}
+            </p>
+
+        </section>
+
+        <section class="project-detail-section">
+
+            <span class="project-detail-label">
+                02 / TECHNOLOGY
+            </span>
+
+            <h2>Built with technical purpose.</h2>
+
+            <p>
+                PhishGuard NG V3 applies machine learning techniques
+                to the identification of potentially malicious emails
+                and URLs within the Nigerian digital landscape.
+            </p>
+
+            <div class="project-tech-list">
+                <span>PYTHON</span>
+                <span>DJANGO</span>
+                <span>MACHINE LEARNING</span>
+                <span>HTML &amp; CSS</span>
+                <span>JAVASCRIPT</span>
+            </div>
+
+        </section>
+<section class="project-detail-section">
+
+    <span class="project-detail-label">
+        03 / THE APPLICATION INTERFACE
+    </span>
+
+    <h2>Inside PhishGuard NG V3.</h2>
+
+    <p>
+        A closer look at the application's dashboard,
+        detection interfaces and machine learning analysis.
+    </p>
+
+    <div class="phishguard-gallery">
+
+        <div class="phishguard-gallery-item">
+            <img src="{% static 'portfolio/images/phishguard/dashboard.png' %}"
+                 alt="PhishGuard NG V3 dashboard">
+            <p>01 / MAIN DASHBOARD</p>
+        </div>
+
+        <div class="phishguard-gallery-item">
+            <img src="{% static 'portfolio/images/phishguard/email-scanner.png' %}"
+                 alt="PhishGuard email scanner">
+            <p>02 / EMAIL PHISHING DETECTION</p>
+        </div>
+
+        <div class="phishguard-gallery-item">
+            <img src="{% static 'portfolio/images/phishguard/url-scanner.png' %}"
+                 alt="PhishGuard URL scanner">
+            <p>03 / URL THREAT DETECTION</p>
+        </div>
+
+        <div class="phishguard-gallery-item">
+            <img src="{% static 'portfolio/images/phishguard/model-comparison.png' %}"
+                 alt="PhishGuard machine learning model comparison">
+            <p>04 / MODEL PERFORMANCE COMPARISON</p>
+        </div>
+
+        <div class="phishguard-gallery-item">
+            <img src="{% static 'portfolio/images/phishguard/analysis-report.png' %}"
+                 alt="PhishGuard AI analysis report">
+            <p>05 / AI ANALYSIS REPORT</p>
+        </div>
+
+    </div>
+
+</section>
+        <section class="project-detail-section">
+
+            <span class="project-detail-label">
+                03 / EXPLORE THE APPLICATION
+            </span>
+
+            <h2>Experience PhishGuard NG V3.</h2>
+
+            <p>
+                Explore the application and its phishing detection
+                capabilities.
+            </p>
+
+            {% if project.external_url %}
+                <a
+                    href="{{ project.external_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-launch">
+                    OPEN APPLICATION ↗
+                </a>
+            {% else %}
+                <p>
+                    The public application link will be added
+                    when the system is deployed online.
+                </p>
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer class="project-detail-footer">
+        <span>© 2026 OBA EMPIRE</span>
+        <span>CREATIVE VISION. TECHNICAL PRECISION.</span>
+    </footer>
+
+</body>
+</html>
