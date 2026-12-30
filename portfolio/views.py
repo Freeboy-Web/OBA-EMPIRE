@@ -1,4 +1,6 @@
+import logging
 
+logger = logging.getLogger(__name__)
 from django.shortcuts import render, get_object_or_404
 from .models import Project, JournalVideo
 
@@ -44,22 +46,25 @@ def home(request):
         'portfolio/home.html',
         context
     )
-
-
+    
 def project_detail(request, pk):
+    try:
+        project = get_object_or_404(
+            Project,
+            pk=pk,
+            is_published=True
+        )
 
-    project = get_object_or_404(
-        Project,
-        pk=pk,
-        is_published=True
-    )
+        context = {
+            'project': project,
+        }
 
-    context = {
-        'project': project,
-    }
+        return render(
+            request,
+            'portfolio/project_detail.html',
+            context
+        )
 
-    return render(
-        request,
-        'portfolio/project_detail.html',
-        context
-    )
+    except Exception:
+        logger.exception("PROJECT DETAIL ERROR: pk=%s", pk)
+        raise
